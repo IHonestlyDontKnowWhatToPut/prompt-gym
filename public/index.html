@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Gym</title>
+  <meta name="description" content="Write a prompt, see what it really gets you, and have it marked.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23a8cdbb%27/%3E%3Cpath d=%27M7 17l6 7L26 8%27 fill=%27none%27 stroke=%27%23b3172a%27 stroke-width=%274%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="name">Prompt Gym</p>
+    <nav id="nav" aria-label="Exercises"></nav>
+  </header>
+
+  <main>
+    <p id="sample" class="sample" hidden>Sample mode: these replies are pre-written, not from an AI.</p>
+
+    <div class="book">
+      <section class="page" aria-labelledby="title">
+        <h1 id="title"></h1>
+        <p id="brief" class="brief"></p>
+        <form id="form">
+          <label for="prompt">Your prompt</label>
+          <textarea id="prompt" class="ruled" rows="6" maxlength="1200" required aria-describedby="privacy"></textarea>
+          <p id="error" class="error" role="alert" hidden></p>
+          <button id="submit" type="submit">Try this prompt</button>
+          <p id="privacy" class="small">Your prompt is sent to Google Gemini. Leave out anything private. For ages 18 and up.</p>
+        </form>
+      </section>
+
+      <section class="page" aria-labelledby="result-title">
+        <h2 id="result-title" tabindex="-1">Marked work</h2>
+        <div id="tries" class="tries" role="group" aria-label="Your tries"></div>
+        <div id="result"></div>
+      </section>
+    </div>
+
+    <section id="compare" class="compare" hidden aria-labelledby="compare-title">
+      <h2 id="compare-title">What changed</h2>
+      <div id="compare-body" class="compare-body"></div>
+    </section>
+  </main>
+</body>
+</html>

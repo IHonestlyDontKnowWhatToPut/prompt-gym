@@ -1,0 +1,153 @@
+@font-face {
+  font-family: "Atkinson";
+  src: url("/fonts/atkinson.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url("/fonts/kalam.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Colours from a school exercise book: green cover, ruled paper, two pens. */
+:root {
+  --cover: #a8cdbb;
+  --ink: #15332a;
+  --paper: #fdfefe;
+  --rule: #c3d8ea;
+  --pen: #1f3f9c;
+  --red: #b3172a;
+  --line: 32px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cover);
+  color: var(--ink);
+  font: 1.0625rem/1.55 "Atkinson", system-ui, sans-serif;
+}
+
+h1, h2, h3, p, dl, dd, ol { margin: 0; }
+h1, h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+h3 { font-size: 1.0625rem; font-weight: 700; }
+
+header, main { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 20px;
+}
+.name { font-size: 1.25rem; font-weight: 800; }
+main { padding-bottom: 64px; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+#result-title:focus { outline: none; }
+
+nav, .tries { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+nav button, .tries button {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+}
+nav button[aria-pressed="true"], .tries button[aria-pressed="true"] {
+  border-color: currentColor;
+  font-weight: 700;
+}
+
+.sample { padding: 8px 14px; margin-bottom: 12px; background: #ffe777; }
+
+/* The open book */
+.book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow: 0 2px 0 #7da894, 0 5px 0 var(--paper), 0 7px 0 #7da894;
+}
+.page { min-width: 0; padding: 40px 40px 48px; }
+.page + .page { border-left: 1px solid #b9c8c2; box-shadow: inset 14px 0 14px -14px #15332a55; }
+
+.brief { margin-top: 12px; max-width: 46ch; }
+form { margin-top: 32px; }
+label { display: block; font-weight: 700; margin-bottom: 8px; }
+
+.ruled {
+  width: 100%;
+  padding: 0 8px 0 52px;
+  border: 0;
+  border-radius: 0;
+  color: var(--pen);
+  font: 500 1.125rem/var(--line) "Atkinson", system-ui, sans-serif;
+  background:
+    linear-gradient(var(--red), var(--red)) 38px 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px) local;
+  border-top: 1px solid var(--rule);
+}
+textarea.ruled { display: block; min-height: calc(var(--line) * 6); resize: vertical; }
+
+#submit {
+  min-height: 48px;
+  margin-top: 24px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--pen);
+  color: #fff;
+  font-weight: 700;
+}
+#submit:hover { background: #172f78; }
+#submit:disabled { background: #5b6b8f; cursor: wait; }
+.small { margin-top: 14px; font-size: 0.9375rem; max-width: 48ch; }
+.error { margin-top: 16px; padding-left: 12px; border-left: 4px solid var(--red); }
+
+/* Marked work: everything the coach writes is in red pen */
+.empty { margin-top: 12px; max-width: 42ch; }
+.tries { margin-top: 8px; }
+.score { margin-top: 12px; color: var(--red); font: 1.25rem/1.2 "Kalam", cursive; }
+.score strong { font-size: 3rem; font-weight: 400; }
+.marked { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+mark { background: none; color: inherit; text-decoration: underline 2px var(--red); text-underline-offset: 5px; }
+mark.fix { text-decoration-style: wavy; text-decoration-thickness: 1.5px; }
+sup { color: var(--red); font: 1rem/0 "Kalam", cursive; margin-left: 2px; }
+.comments, .coach { color: var(--red); font: 1.1875rem/1.45 "Kalam", cursive; }
+.comments { margin-top: 14px; padding-left: 52px; }
+.coach { display: grid; gap: 8px; margin-top: 14px; padding-left: 52px; }
+
+.checks { margin: 28px 0; border-top: 1px solid var(--rule); }
+.checks div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+.level-0 { color: var(--red); font-weight: 700; }
+.level-2 { font-weight: 700; }
+
+.reply { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+details { margin-top: 24px; }
+summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+
+.compare { margin-top: 56px; }
+.compare-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 16px; }
+.compare article { min-width: 0; padding-right: 40px; }
+.compare article + article { padding: 0 0 0 40px; border-left: 1px solid var(--ink); }
+.asked { margin: 8px 0 16px; color: #17317d; font-weight: 600; overflow-wrap: anywhere; }
+
+@media (max-width: 800px) {
+  header, main { padding-inline: 12px; }
+  .book, .compare-body { grid-template-columns: 1fr; }
+  .page { padding: 28px 20px 36px; }
+  .page + .page { border-left: 0; border-top: 1px solid #b9c8c2; box-shadow: none; }
+  .compare { padding: 0 8px; }
+  .compare article { padding: 0 0 28px; }
+  .compare article + article { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--ink); }
+}
+
+/* Keep the prompt in view while reading the marks. */
+@media (min-width: 801px) and (min-height: 640px) {
+  form { position: sticky; top: 24px; }
+}

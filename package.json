@@ -1,0 +1,12 @@
+{
+  "name": "prompt-gym",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.js",
+    "sample": "node dev.js --sample",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" }
+}
